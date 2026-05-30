@@ -1,0 +1,397 @@
+/* Premium Design System & Stylesheet for "My First Idea" */
+
+:root {
+    /* Color Palette */
+    --bg-dark: #030712;
+    --card-bg: rgba(3, 10, 24, 0.45);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.6);
+    --text-muted: rgba(255, 255, 255, 0.35);
+    
+    /* Elegant Gradients */
+    --gradient-title: linear-gradient(135deg, #0052ff 0%, #00d2ff 50%, #00f3ff 100%);
+    --gradient-glow-1: radial-gradient(circle, rgba(0, 82, 255, 0.18) 0%, rgba(0, 0, 0, 0) 70%);
+    --gradient-glow-2: radial-gradient(circle, rgba(0, 243, 255, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+    --gradient-button: linear-gradient(90deg, #0052ff, #00f3ff);
+    
+    /* Fonts */
+    --font-korean: 'Noto Sans KR', sans-serif;
+    --font-english: 'Outfit', sans-serif;
+}
+
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-dark);
+    font-family: var(--font-korean);
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Grid Overlay Background */
+.grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: center center;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Animated Ambient Glows */
+.bg-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+#glow-1 {
+    top: -100px;
+    left: -100px;
+    background: var(--gradient-glow-1);
+    animation: floatGlow1 25s infinite alternate ease-in-out;
+}
+
+#glow-2 {
+    bottom: -150px;
+    right: -100px;
+    background: var(--gradient-glow-2);
+    animation: floatGlow2 20s infinite alternate ease-in-out;
+}
+
+/* Cursor Interactive Glow */
+.interactive-glow {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(0, 82, 255, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+    border-radius: 50%;
+    filter: blur(60px);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+/* Animations for Ambient Glows */
+@keyframes floatGlow1 {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        transform: translate(150px, 100px) scale(1.2);
+    }
+}
+
+@keyframes floatGlow2 {
+    0% {
+        transform: translate(0, 0) scale(1.1);
+    }
+    100% {
+        transform: translate(-100px, -80px) scale(0.9);
+    }
+}
+
+/* Main Container */
+.container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 20px;
+    z-index: 3;
+}
+
+/* Glassmorphism Card styling */
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 580px;
+    background: var(--card-bg);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 50px 40px;
+    text-align: center;
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transform: translateY(30px);
+    opacity: 0;
+    animation: cardEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease, border-color 0.6s ease;
+}
+
+@keyframes cardEntrance {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 82, 255, 0.3);
+    box-shadow: 
+        0 30px 60px rgba(0, 82, 255, 0.1),
+        0 20px 40px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Glowing Border effect on hover */
+.card-border-glow {
+    position: absolute;
+    inset: -1px;
+    border-radius: 24px;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02), rgba(112, 0, 255, 0.15));
+    -webkit-mask: 
+       linear-gradient(#fff 0 0) content-box, 
+       linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    transition: background 0.6s ease;
+}
+
+.card:hover .card-border-glow {
+    background: linear-gradient(135deg, rgba(0, 82, 255, 0.4), rgba(0, 210, 255, 0.4), rgba(0, 243, 255, 0.4));
+}
+
+/* Card Content Elements */
+.badge {
+    display: inline-block;
+    font-family: var(--font-english);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #00d2ff;
+    background: rgba(0, 210, 255, 0.08);
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(0, 210, 255, 0.2);
+    text-transform: uppercase;
+    animation: fadeIn 1.5s ease forwards;
+}
+
+/* Title: '내 첫번째 아이디어' with beautiful gradient and layout */
+.main-title {
+    font-size: 3.2rem;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    line-height: 1.25;
+    background: var(--gradient-title);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+    margin-bottom: 18px;
+    animation: 
+        shineText 6s linear infinite,
+        titleReveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes shineText {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes titleReveal {
+    0% {
+        letter-spacing: -2px;
+        filter: blur(8px);
+        opacity: 0;
+    }
+    100% {
+        letter-spacing: -0.5px;
+        filter: blur(0);
+        opacity: 1;
+    }
+}
+
+.subtitle {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 30px;
+    word-break: keep-all;
+}
+
+/* Subtle separator */
+.divider {
+    height: 1px;
+    width: 60px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 0 auto 30px auto;
+    position: relative;
+}
+
+.divider::after {
+    content: '';
+    position: absolute;
+    top: -1.5px;
+    left: calc(50% - 2.5px);
+    width: 5px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: #00d2ff;
+    box-shadow: 0 0 8px #00d2ff;
+}
+
+/* Call-to-action Button styling */
+.interactive-button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.action-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 100px;
+    color: var(--text-primary);
+    font-family: var(--font-korean);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 1;
+}
+
+.action-btn span {
+    z-index: 2;
+}
+
+.action-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-button);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 0;
+}
+
+.action-btn:hover {
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 10px 25px rgba(0, 82, 255, 0.25);
+    transform: scale(1.03);
+}
+
+.action-btn:hover::before {
+    opacity: 1;
+}
+
+.arrow-icon {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 2;
+}
+
+.action-btn:hover .arrow-icon {
+    transform: translateX(5px);
+}
+
+/* Sparkle element created via JS */
+.sparkle {
+    position: absolute;
+    background: radial-gradient(circle, #ffffff 10%, rgba(255, 255, 255, 0) 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10;
+    animation: sparkleAnim 0.8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes sparkleAnim {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Footer styling */
+.footer {
+    padding: 24px;
+    text-align: center;
+    z-index: 3;
+}
+
+.footer p {
+    font-family: var(--font-english);
+    font-size: 0.75rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+/* Animations for general fade in */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .card {
+        padding: 40px 24px;
+        margin: 15px;
+    }
+    
+    .main-title {
+        font-size: 2.3rem;
+    }
+    
+    .subtitle {
+        font-size: 0.95rem;
+    }
+    
+    .bg-glow {
+        width: 350px;
+        height: 350px;
+    }
+}
